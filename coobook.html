@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Coquette Cookbook 🌸</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Parisienne&family=Quicksand:wght@400;600&family=Sacramento&display=swap');
+
+  body {
+    background: #fdeff2; /* Softer pastel pink */
+    font-family: 'Quicksand', sans-serif;
+    margin: 0;
+    padding: 20px;
+    color: #6b4a4a; /* Muted rosy brown */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  h1 {
+    font-family: 'Sacramento', cursive; /* More flowing script for title */
+    font-size: 4em;
+    text-align: center;
+    margin-bottom: 10px;
+    color: #d46a6a; /* Rosy red */
+    position: relative; /* For potential sticker placement */
+  }
+
+  /* Conceptual sticker/icon placement */
+  h1::before {
+    content: '🎀'; /* A cute ribbon emoji as a placeholder for a sticker */
+    position: absolute;
+    font-size: 0.9em;
+    top: -15px;
+    left: -25px;
+    transform: rotate(-15deg);
+    color: #e38a90;
+  }
+   h1::after {
+    content: '🍰'; /* A cute cake emoji */
+    position: absolute;
+    font-size: 0.5em;
+    top: -15px;
+    right: -25px;
+    transform: rotate(15deg);
+    color: #e38a90;
+  }
+
+
+  .container {
+    max-width: 750px;
+    width: 100%;
+    background: #ffffff; /* White paper background */
+    border-radius: 15px;
+    padding: 30px 40px;
+    box-shadow: 0 8px 20px rgba(214, 106, 106, 0.25), /* Softer, more pronounced shadow */
+                0 0 0 5px #fce4ec; /* A subtle pastel border */
+    position: relative; /* For potential corner sticker */
+  }
+
+  /* Conceptual corner sticker for the container */
+  .container::before {
+    content: '✏️'; /* Pencil emoji as a placeholder */
+    position: absolute;
+    font-size: 2.5em;
+    bottom: 10px;
+    right: 10px;
+    color: #a07c7c; /* Muted brown */
+    opacity: 0.7;
+    transform: rotate(20deg);
+  }
+
+
+  label {
+    font-weight: 600;
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 6px;
+    font-size: 1.1em;
+    color: #8e5c5c; /* Slightly darker for labels */
+  }
+
+  input[type="text"],
+  input[type="number"],
+  textarea { /* Added textarea styling */
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 2px solid #d46a6a; /* Rosy red border */
+    font-size: 1em;
+    outline: none;
+    box-sizing: border-box; /* Include padding and border in the element's total width and height */
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  textarea {
+    min-height: 100px; /* Give textarea a decent height */
+    resize: vertical; /* Allow vertical resizing */
+  }
+
+  input[type="text"]:focus,
+  input[type="number"]:focus,
+  textarea:focus { /* Focus styling for all input types */
+    border-color: #e38a90; /* Lighter pink on focus */
+    box-shadow: 0 0 0 3px rgba(227, 138, 144, 0.3);
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  button {
+    background-color: #d46a6a; /* Rosy red */
+    color: white;
+    border: none;
+    border-radius: 18px; /* More rounded buttons */
+    padding: 12px 25px;
+    font-size: 1.1em;
+    margin-top: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    font-weight: 600;
+  }
+
+  button:hover {
+    background-color: #b34f4f; /* Darker rosy red */
+    transform: translateY(-2px); /* Slight lift on hover */
+  }
+
+  .ingredients-list, .procedures-section { /* Grouping for styling */
+    margin-top: 15px;
+    margin-bottom: 15px;
+    padding-left: 0; /* Remove default list padding */
+  }
+
+  .ingredient-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    align-items: center; /* Vertically align items in the row */
+  }
+
+  .ingredient-row input {
+    flex: 1;
+    min-width: 80px; /* Ensure inputs don't get too small */
+  }
+
+  .ingredient-row input.quantity {
+    max-width: 120px; /* Slightly wider quantity field */
+    flex: none; /* Don't grow excessively */
+  }
+
+  .ingredient-row input.price {
+    max-width: 100px;
+    flex: none;
+  }
+
+  .remove-btn { /* Style for ingredient remove button */
+    background: #f7a6b0; /* Lighter pink */
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 5px 12px;
+    font-size: 0.9em;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    flex-shrink: 0; /* Prevent shrinking */
+  }
+
+  .remove-btn:hover {
+    background: #d46a6a;
+    transform: translateY(-1px);
+  }
+
+  .add-ingredient-btn { /* Style for adding more ingredients */
+    background: #f7a6b0;
+    border: none;
+    border-radius: 15px;
+    padding: 8px 18px;
+    font-size: 1em;
+    margin-top: 15px;
+    color: white;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    display: block; /* Make it a block element to center */
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .add-ingredient-btn:hover {
+    background: #d46a6a;
+    transform: translateY(-1px);
+  }
+
+  .recipe-list {
+    margin-top: 50px;
+    width: 100%;
+  }
+
+  .recipe-card {
+    background: #fffdfd; /* Slightly off-white for paper feel */
+    border-radius: 12px;
+    padding: 20px 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 12px rgba(214, 106, 106, 0.2), /* Softer shadow */
+                inset 0 -3px 0 rgba(227, 138, 144, 0.3); /* Subtle bottom border for page effect */
+    position: relative;
+  }
+
+  .recipe-card h3 {
+    margin-top: 0;
+    color: #b34f4f; /* Darker rosy red for titles */
+    font-family: 'Parisienne', cursive; /* Elegant script for recipe titles */
+    font-size: 2.2em;
+    text-align: center;
+    margin-bottom: 15px;
+  }
+
+  .ingredients-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+  }
+
+  .ingredients-table th,
+  .ingredients-table td {
+    border-bottom: 1px dashed #f2c4c4; /* Dashed line for a notebook feel */
+    padding: 8px 10px;
+    text-align: left;
+    font-size: 0.95em;
+  }
+
+  .ingredients-table th {
+    color: #d46a6a;
+    font-weight: 600;
+  }
+
+   .ingredients-table td:nth-child(3) { /* Price column */
+    text-align: right;
+    font-family: 'Quicksand', sans-serif; /* Ensure numbers are clear */
+    font-weight: 500;
+  }
+
+  .total-price {
+    text-align: right;
+    font-weight: 700;
+    margin-top: 15px;
+    color: #b34f4f; /* Darker rosy red */
+    font-size: 1.1em;
+    padding-top: 5px;
+    border-top: 1px solid #f2c4c4;
+  }
+
+  .procedures-section {
+    margin-top: 25px;
+    border-top: 1px dashed #f2c4c4;
+    padding-top: 15px;
+  }
+
+  .procedures-section h4 {
+    margin-top: 0;
+    color: #d46a6a;
+    font-size: 1.3em;
+    font-family: 'Parisienne', cursive;
+    margin-bottom: 10px;
+  }
+
+  .procedures-section p {
+    line-height: 1.6;
+    margin-bottom: 10px;
+    white-space: pre-wrap; /* Preserve line breaks from textarea */
+  }
+
+
+  .remove-recipe-btn { /* Style for removing a whole recipe card */
+    background: #e38a90; /* Lighter pink */
+    color: white;
+    border: none;
+    border-radius: 15px;
+    padding: 8px 18px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 20px;
+  }
+
+  .remove-recipe-btn:hover {
+    background: #d46a6a;
+    transform: translateY(-1px);
+  }
+
+  @media (max-width: 600px) {
+    h1 {
+      font-size: 3em;
+    }
+    .container {
+      padding: 20px 25px;
+    }
+    .ingredient-row {
+      flex-wrap: wrap; /* Allow ingredients to wrap on smaller screens */
+    }
+    .ingredient-row input {
+      width: calc(50% - 5px); /* Two inputs per row */
+      margin-bottom: 8px;
+    }
+    .ingredient-row input.price,
+    .ingredient-row input.quantity {
+        width: calc(50% - 5px); /* Two inputs per row */
+    }
+    .remove-btn {
+        margin-left: 0;
+        width: 100%; /* Make remove button full width */
+        margin-top: 5px;
+    }
+    h1::before, h1::after {
+        display: none; /* Hide decorative emojis on very small screens */
+    }
+  }
+</style>
+</head>
+<body>
+
+  <h1>Aeri's Cookbook 🌸</h1>
+  <div class="container">
+    <form id="recipe-form">
+      <label for="recipe-name">Recipe Name</label>
+      <input type="text" id="recipe-name" required placeholder="e.g. Rose Petal Jam" />
+
+      <div class="ingredients-list" id="ingredients-list">
+        <label>Ingredients</label>
+        <!-- Ingredient rows will be inserted here -->
+      </div>
+
+      <button type="button" class="add-ingredient-btn" id="add-ingredient-btn">+ Add Ingredient</button>
+
+      <div class="procedures-section">
+        <label for="recipe-procedures">Cooking Procedures</label>
+        <textarea id="recipe-procedures" required placeholder="Step 1: Gently wash petals...\nStep 2: Combine with sugar..."></textarea>
+      </div>
+
+      <button type="submit">Save Recipe</button>
+    </form>
+
+    <div class="recipe-list" id="recipe-list">
+      <!-- Recipes will be displayed here -->
+    </div>
+  </div>
+
+<script>
+  const ingredientsList = document.getElementById('ingredients-list');
+  const addIngredientBtn = document.getElementById('add-ingredient-btn');
+  const recipeForm = document.getElementById('recipe-form');
+  const recipeList = document.getElementById('recipe-list');
+
+  // Load recipes from localStorage or initialize empty array
+  let recipes = JSON.parse(localStorage.getItem('recipes')) || [];
+
+  function createIngredientRow(name = '', quantity = '', price = '') {
+    const div = document.createElement('div');
+    div.className = 'ingredient-row';
+
+    const nameInput = document.createElement('input');
+    nameInput.type = 'text';
+    nameInput.placeholder = 'Ingredient name';
+    nameInput.value = name;
+    nameInput.required = true;
+
+    const quantityInput = document.createElement('input');
+    quantityInput.type = 'text';
+    quantityInput.placeholder = 'Quantity (e.g. 200g)';
+    quantityInput.value = quantity;
+    quantityInput.className = 'quantity';
+    quantityInput.required = true;
+
+    const priceInput = document.createElement('input');
+    priceInput.type = 'number';
+    priceInput.step = '0.01';
+    priceInput.min = '0';
+    priceInput.placeholder = 'Price ($)';
+    priceInput.value = price;
+    priceInput.className = 'price';
+    priceInput.required = true;
+
+    const removeBtn = document.createElement('button');
+    removeBtn.type = 'button';
+    removeBtn.textContent = '✕';
+    removeBtn.className = 'remove-btn';
+    removeBtn.title = 'Remove ingredient';
+    removeBtn.onclick = () => div.remove();
+
+    div.appendChild(nameInput);
+    div.appendChild(quantityInput);
+    div.appendChild(priceInput);
+    div.appendChild(removeBtn);
+
+    return div;
+  }
+
+  function clearIngredients() {
+    ingredientsList.querySelectorAll('.ingredient-row').forEach(row => row.remove());
+  }
+
+  function renderRecipes() {
+    recipeList.innerHTML = '';
+    if (recipes.length === 0) {
+      recipeList.innerHTML = '<p style="text-align:center; color:#b34f4f; margin-top: 30px;">Your cookbook is empty! Add your first recipe 💖</p>';
+      return;
+    }
+
+    recipes.forEach((recipe, index) => {
+      const card = document.createElement('div');
+      card.className = 'recipe-card';
+
+      const title = document.createElement('h3');
+      title.textContent = recipe.name;
+
+      // Ingredients Table
+      const table = document.createElement('table');
+      table.className = 'ingredients-table';
+      const thead = document.createElement('thead');
+            thead.innerHTML = `
+              <tr>
+                <th>Ingredient</th>
+                <th>Quantity</th>
+                <th>Price ($)</th>
+              </tr>
+            `;
+            table.appendChild(thead);
+      
+            const tbody = document.createElement('tbody');
+            let totalPrice = 0;
+            recipe.ingredients.forEach(ingredient => {
+              const row = document.createElement('tr');
+              row.innerHTML = `
+                <td>${ingredient.name}</td>
+                <td>${ingredient.quantity}</td>
+                <td>$${parseFloat(ingredient.price).toFixed(2)}</td>
+              `;
+              tbody.appendChild(row);
+              totalPrice += parseFloat(ingredient.price) || 0;
+            });
+            table.appendChild(tbody);
+      
+            const totalRow = document.createElement('div');
+            totalRow.className = 'total-price';
+            totalRow.textContent = `Total: $${totalPrice.toFixed(2)}`;
+      
+            const procedures = document.createElement('div');
+            procedures.className = 'procedures-section';
+            procedures.innerHTML = `
+              <h4>Procedures</h4>
+              <p>${recipe.procedures}</p>
+            `;
+      
+            const removeBtn = document.createElement('button');
+            removeBtn.type = 'button';
+            removeBtn.textContent = '🗑️ Remove Recipe';
+            removeBtn.className = 'remove-recipe-btn';
+            removeBtn.onclick = () => {
+              recipes.splice(index, 1);
+              localStorage.setItem('recipes', JSON.stringify(recipes));
+              renderRecipes();
+            };
+      
+            card.appendChild(title);
+            card.appendChild(table);
+            card.appendChild(totalRow);
+            card.appendChild(procedures);
+            card.appendChild(removeBtn);
+      
+            recipeList.appendChild(card);
+          });
+        }
+      
+        addIngredientBtn.addEventListener('click', () => {
+          ingredientsList.appendChild(createIngredientRow());
+        });
+      
+        recipeForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+      
+          const ingredients = [];
+          document.querySelectorAll('.ingredient-row').forEach(row => {
+            const inputs = row.querySelectorAll('input');
+            ingredients.push({
+              name: inputs[0].value,
+              quantity: inputs[1].value,
+              price: inputs[2].value
+            });
+          });
+      
+          const recipe = {
+            name: document.getElementById('recipe-name').value,
+            ingredients: ingredients,
+            procedures: document.getElementById('recipe-procedures').value
+          };
+      
+          recipes.push(recipe);
+          localStorage.setItem('recipes', JSON.stringify(recipes));
+      
+          recipeForm.reset();
+          clearIngredients();
+          ingredientsList.appendChild(createIngredientRow());
+          renderRecipes();
+        });
+      
+        // Initialize with one empty ingredient row
+        ingredientsList.appendChild(createIngredientRow());
+        renderRecipes();
+      </script>
+      
+      </body>
+      </html>
